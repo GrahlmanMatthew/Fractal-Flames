@@ -3,6 +3,15 @@
 .env.*.local
 output/*
 !output/.gitkeep
+!output/flame_seed9_default.png
+!output/flame_seed21_default.png
+!output/flame_seed55_default.png
+!output/flame_seed101_default.png
+!output/flame_seed114_default.png
+!output/flame_seed153_default.png
+!output/flame_seed169_default.png
+!output/flame_seed341_default.png
+!output/flame_seed359_default.png
 .DS_Store
 Thumbs.db
 Desktop.ini
