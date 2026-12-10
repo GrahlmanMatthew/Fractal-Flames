@@ -1,0 +1,26 @@
+.env
+.env.local
+.env.*.local
+output/*
+!output/.gitkeep
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.log
+logs/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+dist/
+build/
+*.egg-info/
+
+# Numba cache
+__pycache__/
+
+# Claude Code
+.claude/
