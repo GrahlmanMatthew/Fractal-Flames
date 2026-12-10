@@ -12,7 +12,6 @@ examples and as a sanity-check for the rendering pipeline.
 """
 from __future__ import annotations
 
-
 import numpy as np
 
 from fractal_flames.config.constants import NUM_VARIATIONS, VARIATION_NAMES
