@@ -10,6 +10,7 @@ Each preset is a list of dicts with keys:
 These produce recognisable fractal flame shapes and are useful both as
 examples and as a sanity-check for the rendering pipeline.
 """
+
 from __future__ import annotations
 
 import numpy as np
