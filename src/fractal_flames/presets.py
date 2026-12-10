@@ -12,6 +12,7 @@ examples and as a sanity-check for the rendering pipeline.
 """
 from __future__ import annotations
 
+
 import numpy as np
 
 from fractal_flames.config.constants import NUM_VARIATIONS, VARIATION_NAMES
@@ -41,7 +42,6 @@ _RAW: dict[str, list[dict]] = {
             "color": 0.67,
         },
     ],
-
     # Spherical-swirl combo: spherical inversion creates circular arcs,
     # swirl rotates them producing overlapping ring structures.
     "rings": [
@@ -64,7 +64,6 @@ _RAW: dict[str, list[dict]] = {
             "color": 1.0,
         },
     ],
-
     # Dragon: horseshoe + sinusoidal create serpentine dragon curves.
     "dragon": [
         {

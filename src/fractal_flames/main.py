@@ -75,7 +75,13 @@ def render_still(
 ) -> Path:
     logger.info(
         "Rendering still: seed=%d palette=%s size=%dx%d zoom=%.2f symmetry=%d preset=%s",
-        seed, palette_name, width, height, zoom, symmetry, preset,
+        seed,
+        palette_name,
+        width,
+        height,
+        zoom,
+        symmetry,
+        preset,
     )
 
     if preset is not None:

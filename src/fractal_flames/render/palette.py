@@ -9,30 +9,30 @@ from fractal_flames.config.constants import PALETTE_SIZE
 # Density controls darkness — the palette defines hue and saturation only.
 _PRESETS: dict[str, list[tuple[float, int, int, int]]] = {
     "default": [
-        (0.00, 0, 60, 255),    # electric blue
-        (0.25, 160, 0, 255),   # vivid purple
-        (0.50, 255, 0, 160),   # hot pink
-        (0.75, 255, 140, 0),   # orange
-        (1.00, 255, 240, 0),   # yellow
+        (0.00, 0, 60, 255),  # electric blue
+        (0.25, 160, 0, 255),  # vivid purple
+        (0.50, 255, 0, 160),  # hot pink
+        (0.75, 255, 140, 0),  # orange
+        (1.00, 255, 240, 0),  # yellow
     ],
     "ice": [
-        (0.00, 0, 160, 255),   # sky blue
-        (0.40, 0, 255, 220),   # cyan
-        (0.75, 100, 220, 255), # light blue
-        (1.00, 220, 245, 255), # near-white blue
+        (0.00, 0, 160, 255),  # sky blue
+        (0.40, 0, 255, 220),  # cyan
+        (0.75, 100, 220, 255),  # light blue
+        (1.00, 220, 245, 255),  # near-white blue
     ],
     "forest": [
-        (0.00, 0, 220, 60),    # vivid green
-        (0.33, 80, 255, 0),    # lime
-        (0.66, 200, 240, 0),   # yellow-green
-        (1.00, 255, 200, 0),   # golden
+        (0.00, 0, 220, 60),  # vivid green
+        (0.33, 80, 255, 0),  # lime
+        (0.66, 200, 240, 0),  # yellow-green
+        (1.00, 255, 200, 0),  # golden
     ],
     "sunset": [
-        (0.00, 180, 0, 255),   # violet
-        (0.25, 255, 0, 120),   # magenta
-        (0.55, 255, 80, 0),    # red-orange
-        (0.80, 255, 180, 0),   # amber
-        (1.00, 255, 240, 160), # warm yellow
+        (0.00, 180, 0, 255),  # violet
+        (0.25, 255, 0, 120),  # magenta
+        (0.55, 255, 80, 0),  # red-orange
+        (0.80, 255, 180, 0),  # amber
+        (1.00, 255, 240, 160),  # warm yellow
     ],
     "monochrome": [
         (0.00, 60, 60, 60),
