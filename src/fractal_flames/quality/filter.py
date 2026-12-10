@@ -34,6 +34,23 @@ def _check_concentration(
     return bool(top_hits / total_hits <= max_concentration)
 
 
+def _check_fractal_variance(hit_count: np.ndarray, min_cv: float = 0.5) -> bool:
+    """Reject noisy/chaotic attractors by checking coefficient of variation.
+
+    Good IFS fractals have hugely uneven bin counts (some paths visited far
+    more than others), so CV >> 1. Noisy attractors spread hits uniformly,
+    giving CV close to 1 or below.
+    """
+    nonzero = hit_count[hit_count > 0].astype(np.float64)
+    if len(nonzero) < 50:
+        return False
+    mean = nonzero.mean()
+    if mean == 0:
+        return False
+    cv = nonzero.std() / mean
+    return bool(cv >= min_cv)
+
+
 def passes_quality_filter(
     transforms: list,
     test_resolution: int = QUALITY_TEST_RESOLUTION,
@@ -77,6 +94,9 @@ def passes_quality_filter(
         return False
 
     if not _check_concentration(hit_count, max_concentration):
+        return False
+
+    if not _check_fractal_variance(hit_count):
         return False
 
     return True

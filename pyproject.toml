@@ -11,7 +11,7 @@ dependencies = [
     "numpy>=1.26",
     "numba>=0.59",
     "pillow>=10.3",
-    "imageio>=2.34",
+    "scipy>=1.12",
 ]
 
 [project.scripts]
@@ -28,6 +28,7 @@ packages = ["src/fractal_flames"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["src"]
 markers = [
     "slow: marks tests that invoke the Numba JIT loop (deselect with -m 'not slow')",
 ]

@@ -4,38 +4,40 @@ import numpy as np
 
 from fractal_flames.config.constants import PALETTE_SIZE
 
-# Each preset is a list of (position_0_to_1, R, G, B) stops
+# Each preset is a list of (position_0_to_1, R, G, B) stops.
+# ALL stops use fully bright, saturated colors (high V in HSV).
+# Density controls darkness — the palette defines hue and saturation only.
 _PRESETS: dict[str, list[tuple[float, int, int, int]]] = {
     "default": [
-        (0.00, 10, 10, 46),  # midnight blue
-        (0.25, 74, 0, 102),  # deep purple
-        (0.50, 204, 0, 51),  # crimson
-        (0.75, 255, 102, 0),  # flame orange
-        (1.00, 255, 238, 68),  # bright yellow
+        (0.00, 0, 60, 255),    # electric blue
+        (0.25, 160, 0, 255),   # vivid purple
+        (0.50, 255, 0, 160),   # hot pink
+        (0.75, 255, 140, 0),   # orange
+        (1.00, 255, 240, 0),   # yellow
     ],
     "ice": [
-        (0.00, 0, 0, 40),
-        (0.33, 0, 80, 140),
-        (0.66, 0, 180, 210),
-        (1.00, 220, 240, 255),
+        (0.00, 0, 160, 255),   # sky blue
+        (0.40, 0, 255, 220),   # cyan
+        (0.75, 100, 220, 255), # light blue
+        (1.00, 220, 245, 255), # near-white blue
     ],
     "forest": [
-        (0.00, 5, 10, 5),
-        (0.33, 0, 80, 20),
-        (0.66, 100, 130, 0),
-        (1.00, 210, 180, 60),
+        (0.00, 0, 220, 60),    # vivid green
+        (0.33, 80, 255, 0),    # lime
+        (0.66, 200, 240, 0),   # yellow-green
+        (1.00, 255, 200, 0),   # golden
     ],
     "sunset": [
-        (0.00, 40, 0, 70),
-        (0.25, 180, 0, 120),
-        (0.50, 240, 80, 60),
-        (0.75, 255, 160, 80),
-        (1.00, 255, 230, 180),
+        (0.00, 180, 0, 255),   # violet
+        (0.25, 255, 0, 120),   # magenta
+        (0.55, 255, 80, 0),    # red-orange
+        (0.80, 255, 180, 0),   # amber
+        (1.00, 255, 240, 160), # warm yellow
     ],
     "monochrome": [
-        (0.00, 0, 0, 0),
-        (0.33, 60, 60, 60),
-        (0.66, 150, 150, 150),
+        (0.00, 60, 60, 60),
+        (0.33, 140, 140, 140),
+        (0.66, 210, 210, 210),
         (1.00, 255, 255, 255),
     ],
 }
@@ -78,8 +80,8 @@ def random_palette(seed: int | None = None) -> np.ndarray:
 
     for i, pos in enumerate(positions):
         hue = (hue_start + i / n_stops * 0.6) % 1.0
-        saturation = rng.uniform(0.7, 1.0)
-        value = rng.uniform(0.3, 1.0) if i > 0 else rng.uniform(0.0, 0.2)
+        saturation = rng.uniform(0.8, 1.0)
+        value = rng.uniform(0.85, 1.0)  # all stops fully bright; density creates darkness
         r, g, b = colorsys.hsv_to_rgb(hue, saturation, value)
         stops.append((pos, int(r * 255), int(g * 255), int(b * 255)))
 
