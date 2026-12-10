@@ -1,7 +1,13 @@
 import numpy as np
 import pytest
-from fractal_flames.engine.transform import Transform, random_transforms, rotate_affine, pack_transforms
+
 from fractal_flames.config.constants import NUM_VARIATIONS
+from fractal_flames.engine.transform import (
+    Transform,
+    pack_transforms,
+    random_transforms,
+    rotate_affine,
+)
 
 
 class TestTransform:
@@ -48,7 +54,7 @@ class TestRandomTransforms:
         rng2 = np.random.default_rng(42)
         t1 = random_transforms(rng1, 3)
         t2 = random_transforms(rng2, 3)
-        for a, b in zip(t1, t2):
+        for a, b in zip(t1, t2, strict=True):
             np.testing.assert_array_equal(a.affine, b.affine)
             assert a.color == b.color
 
@@ -57,7 +63,7 @@ class TestRandomTransforms:
         rng2 = np.random.default_rng(2)
         t1 = random_transforms(rng1, 3)
         t2 = random_transforms(rng2, 3)
-        colors_equal = all(a.color == b.color for a, b in zip(t1, t2))
+        colors_equal = all(a.color == b.color for a, b in zip(t1, t2, strict=True))
         assert not colors_equal
 
 

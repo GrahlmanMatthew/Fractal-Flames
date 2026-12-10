@@ -1,14 +1,16 @@
 from dataclasses import dataclass
+
 import numpy as np
-from fractal_flames.config.constants import NUM_VARIATIONS, VARIATION_NAMES
+
+from fractal_flames.config.constants import NUM_VARIATIONS
 
 
 @dataclass
 class Transform:
-    affine: np.ndarray           # shape (2, 3): rows are [a,b,c] and [d,e,f]
+    affine: np.ndarray  # shape (2, 3): rows are [a,b,c] and [d,e,f]
     variation_weights: np.ndarray  # shape (NUM_VARIATIONS,)
-    probability: float           # normalized selection weight
-    color: float                 # [0, 1] palette position
+    probability: float  # normalized selection weight
+    color: float  # [0, 1] palette position
 
 
 def random_transforms(rng: np.random.Generator, n_transforms: int) -> list[Transform]:
@@ -29,12 +31,14 @@ def random_transforms(rng: np.random.Generator, n_transforms: int) -> list[Trans
         weights = np.zeros(NUM_VARIATIONS, dtype=np.float64)
         weights[indices] = raw_weights / raw_weights.sum()
 
-        transforms.append(Transform(
-            affine=affine,
-            variation_weights=weights,
-            probability=float(normalized_probs[i]),
-            color=float(rng.uniform(0.0, 1.0)),
-        ))
+        transforms.append(
+            Transform(
+                affine=affine,
+                variation_weights=weights,
+                probability=float(normalized_probs[i]),
+                color=float(rng.uniform(0.0, 1.0)),
+            )
+        )
 
     return transforms
 
@@ -57,7 +61,6 @@ def pack_transforms(
     transforms: list[Transform],
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
     """Convert transform list to flat NumPy arrays for the Numba-compiled loop."""
-    n = len(transforms)
     affines = np.stack([t.affine for t in transforms]).astype(np.float64)
     var_matrix = np.stack([t.variation_weights for t in transforms]).astype(np.float64)
     raw_probs = np.array([t.probability for t in transforms], dtype=np.float64)

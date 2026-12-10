@@ -5,14 +5,14 @@ from pathlib import Path
 import imageio
 import numpy as np
 
+from fractal_flames.config.constants import SUPERSAMPLE_FACTOR
 from fractal_flames.config.settings import (
-    ANIMATION_FRAMES,
     ANIMATION_FPS,
+    ANIMATION_FRAMES,
     ANIMATION_HEIGHT,
     ANIMATION_ITERATIONS,
     ANIMATION_WIDTH,
 )
-from fractal_flames.config.constants import SUPERSAMPLE_FACTOR
 from fractal_flames.engine.camera import compute_bounds
 from fractal_flames.engine.iterator import run_chaos_game
 from fractal_flames.engine.transform import pack_transforms, rotate_affine
@@ -47,10 +47,17 @@ def render_animation(
         affines, var_matrix, probs, colors = pack_transforms(rotated)
 
         hit_count, color_sum = run_chaos_game(
-            affines, var_matrix, probs, colors,
+            affines,
+            var_matrix,
+            probs,
+            colors,
             n_iterations=n_iterations,
-            width=ss_w, height=ss_h,
-            xmin=xmin, xmax=xmax, ymin=ymin, ymax=ymax,
+            width=ss_w,
+            height=ss_h,
+            xmin=xmin,
+            xmax=xmax,
+            ymin=ymin,
+            ymax=ymax,
             warmup=20,
             seed=frame_idx,
         )

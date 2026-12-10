@@ -1,22 +1,27 @@
 import numpy as np
 import pytest
-from fractal_flames.render.tone_map import apply_tone_mapping, downsample_2x
+
 from fractal_flames.render.palette import build_palette
+from fractal_flames.render.tone_map import apply_tone_mapping, downsample_2x
 
 
 @pytest.fixture
 def simple_histogram():
     """3x3 histogram with known hit counts."""
-    hit_count = np.array([
-        [0.0, 100.0, 0.0],
-        [50.0, 1000.0, 50.0],
-        [0.0, 100.0, 0.0],
-    ])
-    color_sum = np.array([
-        [0.0, 50.0, 0.0],
-        [25.0, 500.0, 25.0],
-        [0.0, 50.0, 0.0],
-    ])
+    hit_count = np.array(
+        [
+            [0.0, 100.0, 0.0],
+            [50.0, 1000.0, 50.0],
+            [0.0, 100.0, 0.0],
+        ]
+    )
+    color_sum = np.array(
+        [
+            [0.0, 50.0, 0.0],
+            [25.0, 500.0, 25.0],
+            [0.0, 50.0, 0.0],
+        ]
+    )
     return hit_count, color_sum
 
 

@@ -1,5 +1,7 @@
 import math
+
 import numpy as np
+
 from fractal_flames.config.constants import VARIATION_NAMES
 
 VARIATION_INDEX: dict[str, int] = {name: i for i, name in enumerate(VARIATION_NAMES)}

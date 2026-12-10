@@ -1,21 +1,20 @@
 import argparse
 import logging
 import os
-import sys
 from pathlib import Path
 
 import numpy as np
 
-from fractal_flames.config.constants import MIN_TRANSFORMS, MAX_TRANSFORMS, SUPERSAMPLE_FACTOR
+from fractal_flames.config.constants import MAX_TRANSFORMS, MIN_TRANSFORMS, SUPERSAMPLE_FACTOR
 from fractal_flames.config.settings import (
-    OUTPUT_WIDTH,
-    OUTPUT_HEIGHT,
-    ITERATIONS,
     GAMMA,
+    ITERATIONS,
+    OUTPUT_HEIGHT,
+    OUTPUT_WIDTH,
 )
 from fractal_flames.engine.camera import compute_bounds
 from fractal_flames.engine.iterator import run_chaos_game
-from fractal_flames.engine.transform import random_transforms, pack_transforms
+from fractal_flames.engine.transform import pack_transforms, random_transforms
 from fractal_flames.quality.filter import passes_quality_filter
 from fractal_flames.render.palette import build_palette, random_palette
 from fractal_flames.render.tone_map import apply_tone_mapping, downsample_2x
@@ -43,10 +42,15 @@ def _find_good_transforms(seed: int, n_transforms: int) -> list:
         transforms = random_transforms(rng, n_transforms)
         if passes_quality_filter(transforms, seed=seed):
             if attempt > 0:
-                logger.info("Found good transforms after %d attempts (effective seed offset +%d)",
-                            attempt + 1, attempt)
+                logger.info(
+                    "Found good transforms after %d attempts (effective seed offset +%d)",
+                    attempt + 1,
+                    attempt,
+                )
             return transforms
-    logger.warning("No good transforms found after %d attempts; using last candidate", _MAX_ATTEMPTS)
+    logger.warning(
+        "No good transforms found after %d attempts; using last candidate", _MAX_ATTEMPTS
+    )
     rng = np.random.default_rng(seed)
     return random_transforms(rng, n_transforms)
 
@@ -72,10 +76,17 @@ def render_still(
 
     affines, var_matrix, probs, colors = pack_transforms(transforms)
     hit_count, color_sum = run_chaos_game(
-        affines, var_matrix, probs, colors,
+        affines,
+        var_matrix,
+        probs,
+        colors,
         n_iterations=n_iterations,
-        width=ss_w, height=ss_h,
-        xmin=xmin, xmax=xmax, ymin=ymin, ymax=ymax,
+        width=ss_w,
+        height=ss_h,
+        xmin=xmin,
+        xmax=xmax,
+        ymin=ymin,
+        ymax=ymax,
         warmup=20,
         seed=seed,
     )
@@ -85,6 +96,7 @@ def render_still(
     image = downsample_2x(image_ss)
 
     from PIL import Image
+
     output_dir.mkdir(parents=True, exist_ok=True)
     output_path = output_dir / f"flame_seed{seed}_{palette_name}.png"
     Image.fromarray(image).save(output_path)
@@ -105,15 +117,21 @@ def main() -> None:
     )
     parser.add_argument("--width", type=int, default=OUTPUT_WIDTH, help="Output width in pixels")
     parser.add_argument("--height", type=int, default=OUTPUT_HEIGHT, help="Output height in pixels")
-    parser.add_argument("--iterations", type=int, default=ITERATIONS,
-                        help="Chaos game iterations for a still")
+    parser.add_argument(
+        "--iterations", type=int, default=ITERATIONS, help="Chaos game iterations for a still"
+    )
     parser.add_argument("--animate", action="store_true", help="Also render a preview GIF")
-    parser.add_argument("--output", type=Path, default=Path("output"),
-                        help="Output directory (default: output/)")
-    parser.add_argument("--transforms", type=int, default=3,
-                        choices=range(MIN_TRANSFORMS, MAX_TRANSFORMS + 1),
-                        metavar=f"[{MIN_TRANSFORMS}-{MAX_TRANSFORMS}]",
-                        help="Number of transforms (default: 3)")
+    parser.add_argument(
+        "--output", type=Path, default=Path("output"), help="Output directory (default: output/)"
+    )
+    parser.add_argument(
+        "--transforms",
+        type=int,
+        default=3,
+        choices=range(MIN_TRANSFORMS, MAX_TRANSFORMS + 1),
+        metavar=f"[{MIN_TRANSFORMS}-{MAX_TRANSFORMS}]",
+        help="Number of transforms (default: 3)",
+    )
 
     args = parser.parse_args()
 

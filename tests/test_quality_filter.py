@@ -1,7 +1,13 @@
 import numpy as np
 import pytest
+
 from fractal_flames.engine.transform import random_transforms
-from fractal_flames.quality.filter import passes_quality_filter, _check_escape, _check_coverage, _check_concentration
+from fractal_flames.quality.filter import (
+    _check_concentration,
+    _check_coverage,
+    _check_escape,
+    passes_quality_filter,
+)
 
 
 class TestCheckEscape:

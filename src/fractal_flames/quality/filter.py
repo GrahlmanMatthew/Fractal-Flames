@@ -1,10 +1,11 @@
 import numpy as np
+
 from fractal_flames.config.constants import ESCAPE_THRESHOLD, WARMUP_ITERATIONS
 from fractal_flames.config.settings import (
-    QUALITY_TEST_RESOLUTION,
-    QUALITY_TEST_ITERATIONS,
-    QUALITY_MIN_COVERAGE,
     QUALITY_MAX_CONCENTRATION,
+    QUALITY_MIN_COVERAGE,
+    QUALITY_TEST_ITERATIONS,
+    QUALITY_TEST_RESOLUTION,
 )
 from fractal_flames.engine.variations import apply_variations
 

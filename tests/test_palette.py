@@ -1,5 +1,6 @@
 import numpy as np
 import pytest
+
 from fractal_flames.render.palette import build_palette, random_palette, shift_palette
 
 

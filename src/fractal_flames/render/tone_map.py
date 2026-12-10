@@ -1,4 +1,5 @@
 import numpy as np
+
 from fractal_flames.config.constants import PALETTE_SIZE
 
 
@@ -34,8 +35,11 @@ def downsample_2x(image: np.ndarray) -> np.ndarray:
     h, w = image.shape[:2]
     # Box filter: average each 2×2 block
     return (
-        (image[0::2, 0::2].astype(np.float32)
-         + image[1::2, 0::2].astype(np.float32)
-         + image[0::2, 1::2].astype(np.float32)
-         + image[1::2, 1::2].astype(np.float32)) / 4.0
+        (
+            image[0::2, 0::2].astype(np.float32)
+            + image[1::2, 0::2].astype(np.float32)
+            + image[0::2, 1::2].astype(np.float32)
+            + image[1::2, 1::2].astype(np.float32)
+        )
+        / 4.0
     ).astype(np.uint8)

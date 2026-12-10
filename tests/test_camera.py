@@ -1,5 +1,5 @@
 import numpy as np
-import pytest
+
 from fractal_flames.engine.camera import compute_bounds
 from fractal_flames.engine.transform import random_transforms
 

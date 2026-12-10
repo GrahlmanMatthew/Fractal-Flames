@@ -1,22 +1,24 @@
 import math
+
+import numpy as np
 import pytest
+
 from fractal_flames.engine.variations import (
-    apply_variation_linear,
-    apply_variation_sinusoidal,
-    apply_variation_spherical,
-    apply_variation_swirl,
-    apply_variation_horseshoe,
-    apply_variation_polar,
+    VARIATION_INDEX,
+    apply_variation_diamond,
+    apply_variation_disc,
     apply_variation_handkerchief,
     apply_variation_heart,
-    apply_variation_disc,
-    apply_variation_spiral,
+    apply_variation_horseshoe,
     apply_variation_hyperbolic,
-    apply_variation_diamond,
+    apply_variation_linear,
+    apply_variation_polar,
+    apply_variation_sinusoidal,
+    apply_variation_spherical,
+    apply_variation_spiral,
+    apply_variation_swirl,
     apply_variations,
-    VARIATION_INDEX,
 )
-import numpy as np
 
 
 def approx(x, y=None, rel=1e-6):
