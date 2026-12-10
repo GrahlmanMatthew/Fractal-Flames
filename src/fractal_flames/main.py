@@ -5,7 +5,12 @@ from pathlib import Path
 
 import numpy as np
 
-from fractal_flames.config.constants import MAX_TRANSFORMS, MIN_TRANSFORMS, SUPERSAMPLE_FACTOR, WARMUP_ITERATIONS
+from fractal_flames.config.constants import (
+    MAX_TRANSFORMS,
+    MIN_TRANSFORMS,
+    SUPERSAMPLE_FACTOR,
+    WARMUP_ITERATIONS,
+)
 from fractal_flames.config.settings import (
     GAMMA,
     ITERATIONS,

@@ -54,7 +54,7 @@ def random_transforms(rng: np.random.Generator, n_transforms: int) -> list[Trans
             r = rng.uniform(0.0, total_w)
             cumulative = 0.0
             nonlinear_idx = _NONLINEAR[0]
-            for idx, w in zip(_NONLINEAR, _NONLINEAR_W):
+            for idx, w in zip(_NONLINEAR, _NONLINEAR_W, strict=False):
                 cumulative += w
                 if r <= cumulative:
                     nonlinear_idx = idx
